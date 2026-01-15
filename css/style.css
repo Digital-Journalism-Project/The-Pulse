@@ -1,0 +1,57 @@
+/* css/style.css */
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Roboto:wght@300;400;500;700&display=swap');
+
+:root {
+    --primary-color: #c0392b;
+    --secondary-color: #2c3e50;
+    --text-color: #333;
+    --bg-light: #f8f9fa;
+}
+
+body { font-family: 'Roboto', sans-serif; color: var(--text-color); background-color: #fff; line-height: 1.6; }
+h1, h2, h3, h4, h5, h6 { font-family: 'Merriweather', serif; color: var(--secondary-color); }
+
+/* Navbar */
+.navbar-brand { font-weight: 700; font-size: 1.8rem; color: var(--primary-color) !important; letter-spacing: 1px; }
+.nav-link { font-weight: 500; color: var(--secondary-color) !important; text-transform: uppercase; font-size: 0.9rem; transition: color 0.3s; }
+.nav-link:hover { color: var(--primary-color) !important; }
+
+/* Home Button Separation (Desktop Only) */
+@media (min-width: 992px) {
+    .nav-item-home { margin-right: 15px; padding-right: 15px; border-right: 2px solid #ddd; }
+}
+.nav-link.active { font-weight: 700; color: var(--primary-color) !important; }
+
+/* Hero & Cards */
+.hero-link { display: block; position: relative; overflow: hidden; border-radius: 5px; }
+.hero-section .card-img-overlay { pointer-events: none; background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.1)); display: flex; flex-direction: column; justify-content: flex-end; }
+.hero-title { color: #fff; font-size: 2.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); pointer-events: auto; }
+.category-badge { background-color: var(--primary-color); color: white; padding: 5px 10px; text-transform: uppercase; font-size: 0.75rem; font-weight: bold; display: inline-block; margin-bottom: 10px; }
+
+.news-card { transition: transform 0.3s; border: none; box-shadow: 0 2px 15px rgba(0,0,0,0.05); }
+.news-card:hover { transform: translateY(-5px); }
+.news-card img { height: 220px; object-fit: cover; }
+.img-link { display: block; overflow: hidden; border-top-left-radius: var(--bs-card-inner-border-radius); border-top-right-radius: var(--bs-card-inner-border-radius); }
+
+/* Article Page */
+.article-header h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 20px; }
+.article-meta { font-size: 0.9rem; color: #777; margin-bottom: 30px; border-bottom: 1px solid #eee; padding-bottom: 20px; }
+.article-content { font-size: 1.15rem; font-family: 'Merriweather', serif; color: #2c3e50; }
+.main-article-img { width: 100%; height: auto; max-height: 500px; object-fit: cover; border-radius: 5px; margin-bottom: 30px; cursor: pointer; transition: opacity 0.2s; }
+.main-article-img:hover { opacity: 0.9; }
+
+/* Gallery 2x2 Grid Layout */
+.gallery-img { width: 100%; height: 300px; object-fit: cover; border-radius: 5px; transition: transform 0.3s ease; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+.gallery-img:hover { transform: scale(1.02); opacity: 0.9; }
+
+/* Lightbox (Modal) Styles */
+.lightbox-modal { display: none; position: fixed; z-index: 1050; padding-top: 50px; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0, 0, 0, 0.95); }
+.lightbox-content { margin: auto; display: block; max-width: 90%; max-height: 85vh; border: 2px solid white; border-radius: 4px; box-shadow: 0 0 20px rgba(255,255,255,0.2); }
+.close-btn { position: absolute; top: 15px; right: 35px; color: #f1f1f1; font-size: 40px; font-weight: bold; transition: 0.3s; cursor: pointer; z-index: 1060; }
+.close-btn:hover { color: #bbb; text-decoration: none; }
+.prev, .next { cursor: pointer; position: absolute; top: 50%; width: auto; padding: 16px; margin-top: -50px; color: white; font-weight: bold; font-size: 30px; transition: 0.6s ease; border-radius: 0 3px 3px 0; user-select: none; background-color: rgba(0,0,0,0.3); z-index: 1060; }
+.next { right: 0; border-radius: 3px 0 0 3px; }
+.prev { left: 0; border-radius: 3px 0 0 3px; }
+.prev:hover, .next:hover { background-color: rgba(0,0,0,0.8); }
+
+footer { background-color: var(--secondary-color); color: #fff; padding: 40px 0; margin-top: 80px; }
